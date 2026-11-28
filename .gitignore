@@ -1,0 +1,12 @@
+# Allowlist: only the public website goes into git (and onto GitHub Pages).
+# Her questionnaire answers (content/), the intake page, original photos and
+# local server files stay on this Mac.
+/*
+!/.gitignore
+!/index.html
+!/styles.css
+!/CNAME
+!/assets/
+/assets/*
+!/assets/favicon.svg
+!/assets/hally.jpg
