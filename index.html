@@ -20,15 +20,19 @@
       <span class="brand-name">Straight Up</span>
       <span class="brand-sub">Therapy &amp; Supervision</span>
     </a>
-    <nav aria-label="Main">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav aria-label="Main" id="main-nav">
       <ul>
         <li><a href="#approach">Approach</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#fees">Fees</a></li>
         <li><a href="#supervision">Supervision</a></li>
+        <li class="menu-only"><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn btn-small" href="#contact">Free consultation</a>
+    <a class="btn btn-small" href="#contact"><span class="label-long">Free consultation</span><span class="label-short">Free consult</span></a>
   </div>
 </header>
 
@@ -263,6 +267,20 @@
 </footer>
 
 <script>
+  // Phone menu: the three-line button opens and closes the section links.
+  (function () {
+    var header = document.querySelector('.site-header');
+    var btn = header.querySelector('.menu-toggle');
+    function setOpen(open) {
+      header.classList.toggle('menu-open', open);
+      btn.setAttribute('aria-expanded', open);
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    btn.addEventListener('click', function () { setOpen(!header.classList.contains('menu-open')); });
+    header.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  })();
+
   // No backend yet: the form opens the visitor's email app with the message filled in.
   document.getElementById('contact-form').addEventListener('submit', function (e) {
     e.preventDefault();
