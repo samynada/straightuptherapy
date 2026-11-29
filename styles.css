@@ -213,3 +213,9 @@ p { margin: 0 0 1em; }
 .footer-grid p { margin: 0; }
 .footer-grid .copy { align-self: end; }
 @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr; } }
+.menu-toggle, .nav .btn-small { flex: none; }
+@media (max-width: 380px) {
+  .nav { gap: 6px; }
+  .brand-sub { font-size: .62rem; letter-spacing: .03em; }
+  .nav .btn-small { padding: 9px 10px; }
+}
